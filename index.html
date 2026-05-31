@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pengumuman Kelulusan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@600&family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Poppins', sans-serif;
+    min-height: 100vh;
+    background: radial-gradient(circle at top, #1f6f54, #0b2e23);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    overflow-x: hidden;
+}
+
+/* BACKGROUND ORNAMEN */
+body::before {
+    content: "";
+    position: absolute;
+    width: 120%;
+    height: 120%;
+    background: url('https://www.transparenttextures.com/patterns/diamond-upholstery.png');
+    opacity: 0.1;
+}
+
+/* CONTAINER */
+.container {
+    width: 90%;
+    max-width: 650px;
+    background: linear-gradient(145deg, #ffffff, #f4f1ea);
+    border-radius: 25px;
+    padding: 40px 25px;
+    text-align: center;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.4);
+    position: relative;
+    animation: fadeIn 1s ease;
+}
+
+/* EFEK GOLD GLOW */
+.container::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border-radius: 25px;
+    box-shadow: 0 0 30px rgba(201,166,70,0.4);
+    pointer-events: none;
+}
+
+/* LOGO */
+.logo {
+    width: 100px;
+    margin-bottom: 15px;
+    animation: float 3s ease-in-out infinite;
+}
+
+/* JUDUL */
+h1 {
+    font-family: 'Cinzel', serif;
+    color: #1f6f54;
+    letter-spacing: 3px;
+}
+
+h2 {
+    color: #c9a646;
+    margin-bottom: 15px;
+}
+
+/* INPUT */
+input {
+    width: 90%;
+    padding: 14px;
+    margin: 10px 0;
+    border-radius: 12px;
+    border: none;
+    background: #f1f1f1;
+}
+
+/* BUTTON */
+button {
+    margin-top: 15px;
+    padding: 14px 30px;
+    border-radius: 50px;
+    border: none;
+    background: linear-gradient(45deg, #1f6f54, #c9a646);
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.3);
+}
+
+button:hover {
+    transform: scale(1.05);
+}
+
+/* RESULT */
+.result {
+    display: none;
+}
+
+.highlight {
+    font-size: 24px;
+    font-weight: bold;
+    color: #1f6f54;
+    margin: 15px 0;
+}
+
+.lulus {
+    font-size: 28px;
+    font-weight: bold;
+    color: #1f6f54;
+    margin-top: 10px;
+}
+
+/* SILUET */
+.siluet {
+    margin-top: 20px;
+    opacity: 0.3;
+    font-size: 40px;
+}
+
+/* FOOTER */
+.footer-note {
+    font-size: 12px;
+    margin-top: 20px;
+    color: #555;
+}
+
+.quote {
+    font-style: italic;
+    margin-top: 15px;
+}
+
+/* ANIMASI */
+@keyframes fadeIn {
+    from {opacity:0; transform:translateY(20px);}
+    to {opacity:1; transform:translateY(0);}
+}
+
+@keyframes float {
+    0%,100% {transform:translateY(0);}
+    50% {transform:translateY(-8px);}
+}
+</style>
+</head>
+
+<body>
+
+<!-- LOGIN -->
+<div class="container" id="loginPage">
+    <img src="logo.png" class="logo">
+
+    <h1>PENGUMUMAN</h1>
+    <h2>KELULUSAN</h2>
+
+    <p>SD Negeri 2 Tunjungseto<br>Tahun Pelajaran 2025 / 2026</p>
+
+    <input type="text" id="nama" placeholder="Masukkan Nama">
+    <input type="text" id="nisn" placeholder="Masukkan NISN">
+
+    <button onclick="cekKelulusan()">CEK HASIL KELULUSAN</button>
+</div>
+
+<!-- HASIL -->
+<div class="container result" id="resultPage">
+    <img src="logo.png" class="logo">
+
+    <h1>PENGUMUMAN KELULUSAN</h1>
+
+    <p><i>Assalamu’alaikum Warahmatullahi Wabarakatuh</i></p>
+
+    <p>Dengan penuh rasa syukur kepada Allah SWT, setelah melalui proses pembelajaran dan penilaian, maka dengan ini kami umumkan bahwa:</p>
+
+    <div class="highlight" id="resNama"></div>
+
+    <p>NISN: <span id="resNisn"></span></p>
+    <p>Jenis Kelamin: <span id="resJK"></span></p>
+    <p>Jumlah Nilai: <span id="resJumlah"></span></p>
+    <p>Rata-rata Nilai: <span id="resRata"></span></p>
+
+    <div class="lulus">DINYATAKAN LULUS</div>
+
+    <p>Selamat atas kelulusan ini, teruslah berprestasi!</p>
+
+    <div class="quote">"Teruslah belajar, teruslah berjuang, masa depan gemilang menantimu."</div>
+
+    <div class="siluet">🎓 🎓 🎓</div>
+
+    <p class="footer-note">
+    Jika ada perbedaan hasil pengumuman online dan manual maka yang menjadi acuan adalah dokumen kelulusan yang telah disahkan dan ditandatangani oleh kepala sekolah.
+    </p>
+</div>
+
+<script>
+const dataSiswa = [
+{nisn:"3141013142", nama:"Abigail Zion Mahardika", jk:"Laki-laki", jumlah:813, rata:90},
+{nisn:"0136545121", nama:"Aditya Ahmad Saputra", jk:"Laki-laki", jumlah:764, rata:85},
+{nisn:"0131578993", nama:"Afgan Zidan Setiawan", jk:"Laki-laki", jumlah:737, rata:82},
+{nisn:"0148898956", nama:"Aisyah Fitiya", jk:"Perempuan", jumlah:749, rata:83},
+{nisn:"0136529757", nama:"Apriliana", jk:"Perempuan", jumlah:699, rata:78},
+{nisn:"0136612864", nama:"Aqlan Dwi Saputra", jk:"Laki-laki", jumlah:784, rata:87},
+{nisn:"0131501305", nama:"Ardelya Alexa Taristianti", jk:"Perempuan", jumlah:782, rata:87},
+{nisn:"0141910303", nama:"Azril Faiz Al Arkhan", jk:"Laki-laki", jumlah:777, rata:86},
+{nisn:"0142077056", nama:"Daffa Faiz Pratama", jk:"Laki-laki", jumlah:701, rata:78},
+{nisn:"0133563829", nama:"Dev Faeyza Viqi Anggriyawan", jk:"Laki-laki", jumlah:727, rata:81},
+{nisn:"0135999330", nama:"Dimas Erlangga", jk:"Laki-laki", jumlah:719, rata:80},
+{nisn:"3140721726", nama:"Fauzan Rifky Amani", jk:"Laki-laki", jumlah:770, rata:86},
+{nisn:"0141502959", nama:"Hafiz Syafiqih", jk:"Laki-laki", jumlah:703, rata:78},
+{nisn:"0145075898", nama:"Kevin Nur Firdaus", jk:"Laki-laki", jumlah:742, rata:82},
+{nisn:"0142050921", nama:"Miftah Dian Handayani", jk:"Perempuan", jumlah:788, rata:88},
+{nisn:"0148407116", nama:"Nurul Hidayah Febiana", jk:"Perempuan", jumlah:693, rata:77},
+{nisn:"0148498149", nama:"Reyhan Firmansyah", jk:"Laki-laki", jumlah:759, rata:84},
+{nisn:"0132178382", nama:"Rezki Yanuar Gunawan", jk:"Laki-laki", jumlah:721, rata:80},
+{nisn:"0134238031", nama:"Rifki Aziz Zakaria", jk:"Laki-laki", jumlah:757, rata:84},
+{nisn:"0122544751", nama:"Rizal Aditiya Pratama", jk:"Laki-laki", jumlah:690, rata:77},
+{nisn:"0127184988", nama:"Sahid Nur Alif Saputra", jk:"Laki-laki", jumlah:718, rata:80},
+{nisn:"0137188396", nama:"Sofi Ayuningtiyas", jk:"Perempuan", jumlah:737, rata:82},
+{nisn:"0141627736", nama:"Syabilla Cahya Diva", jk:"Perempuan", jumlah:715, rata:79},
+{nisn:"0123032709", nama:"Syinta Patmawati Dewi", jk:"Perempuan", jumlah:710, rata:79},
+{nisn:"0137710309", nama:"Vanessya Chintya Citra Wibowo", jk:"Perempuan", jumlah:833, rata:93},
+{nisn:"0137301794", nama:"Verdian Afka Maula", jk:"Laki-laki", jumlah:773, rata:86},
+{nisn:"0131323602", nama:"Wahyu An Niza Nur Septriandini", jk:"Perempuan", jumlah:745, rata:83}
+];
+
+function cekKelulusan(){
+    const nama = document.getElementById("nama").value.toLowerCase();
+    const nisn = document.getElementById("nisn").value;
+
+    const siswa = dataSiswa.find(s =>
+        s.nisn === nisn || s.nama.toLowerCase() === nama
+    );
+
+    if(siswa){
+        document.getElementById("loginPage").style.display = "none";
+        document.getElementById("resultPage").style.display = "block";
+
+        document.getElementById("resNama").innerText = siswa.nama;
+        document.getElementById("resNisn").innerText = siswa.nisn;
+        document.getElementById("resJK").innerText = siswa.jk;
+        document.getElementById("resJumlah").innerText = siswa.jumlah;
+        document.getElementById("resRata").innerText = siswa.rata;
+    } else {
+        alert("Data tidak ditemukan!");
+    }
+}
+</script>
+
+</body>
+</html>
